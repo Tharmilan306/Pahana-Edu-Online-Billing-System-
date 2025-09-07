@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Pahana Edu Billing</title>
+    <link th:href="@{/css/styles.css}" rel="stylesheet" />
+</head>
+<body>
+<header>
+    <h1>Pahana Edu Billing System</h1>
+    <nav>
+        <a th:href="@{/}">Home</a> |
+        <a th:href="@{/customers}">Customers</a> |
+        <a th:href="@{/items}">Items</a> |
+        <a th:href="@{/bills}">Billing</a> |
+        <a th:href="@{/help}">Help</a> |
+        <a th:href="@{/logout}">Logout</a>
+    </nav>
+</header>
+<main>
+    <div th:insert="~{::content}"></div>
+</main>
+<footer>
+    <p>&copy; 2025 Pahana Edu</p>
+</footer>
+</body>
+</html>

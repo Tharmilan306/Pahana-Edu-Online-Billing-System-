@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<body>
+<h2>Invoice</h2>
+<p><b>Customer:</b> <span th:text="${bill.customer.name}">Name</span> (<span th:text="${bill.customer.accountNumber}">ACC</span>)</p>
+<p><b>Item:</b> <span th:text="${bill.item.name}">Item</span></p>
+<p><b>Quantity:</b> <span th:text="${bill.quantity}">1</span></p>
+<p><b>Subtotal:</b> <span th:text="${bill.subtotal}">0.00</span></p>
+<p><b>Tax (8%):</b> <span th:text="${bill.tax}">0.00</span></p>
+<p><b>Total:</b> <span th:text="${bill.total}">0.00</span></p>
+<a th:href="@{/bills}">Back</a>
+</body>
+</html>

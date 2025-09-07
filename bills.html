@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<body>
+<h2>Create Bill</h2>
+<form th:action="@{/bills/create}" method="post">
+    <label>Customer:
+        <select name="customerId">
+            <option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.name}"></option>
+        </select>
+    </label>
+    <label>Item:
+        <select name="itemId">
+            <option th:each="i : ${items}" th:value="${i.id}" th:text="${i.name}"></option>
+        </select>
+    </label>
+    <label>Quantity: <input type="number" name="quantity" value="1" min="1"/></label>
+    <button type="submit">Generate Bill</button>
+</form>
+</body>
+</html>

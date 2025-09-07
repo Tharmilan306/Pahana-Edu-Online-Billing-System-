@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<body>
+<h2>Items</h2>
+<table border="1">
+    <thead><tr><th>ID</th><th>Code</th><th>Name</th><th>Unit Price</th><th>Actions</th></tr></thead>
+    <tbody>
+    <tr th:each="i : ${items}">
+        <td th:text="${i.id}">1</td>
+        <td th:text="${i.code}">ITM01</td>
+        <td th:text="${i.name}">Book</td>
+        <td th:text="${i.unitPrice}">100.00</td>
+        <td>
+            <form th:action="@{'/items/' + ${i.id}}" method="post" style="display:inline">
+                <input type="text" name="code" th:value="${i.code}" />
+                <input type="text" name="name" th:value="${i.name}" />
+                <input type="number" step="0.01" name="unitPrice" th:value="${i.unitPrice}" />
+                <button type="submit">Update</button>
+            </form>
+            <form th:action="@{'/items/' + ${i.id} + '/delete'}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Add Item</h3>
+<form th:action="@{/items}" method="post">
+    <input type="text" name="code" placeholder="Code" required />
+    <input type="text" name="name" placeholder="Name" required />
+    <input type="number" step="0.01" name="unitPrice" placeholder="Unit Price" required />
+    <button type="submit">Add</button>
+</form>
+</body>
+</html>

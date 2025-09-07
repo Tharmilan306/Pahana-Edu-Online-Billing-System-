@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+header { margin-bottom: 20px; }
+nav a { margin-right: 10px; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+table, th, td { border: 1px solid #ccc; padding: 6px; }
+form input, form select { margin-right: 6px; }
